@@ -4,50 +4,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moon Fae Bot | Comandos</title>
+<meta name="theme-color" content="#090811">
+<title>Moon Fae Bot | Premium</title>
 
 <style>
 :root {
   --bg:#090811;
   --card:#151222;
   --purple:#a987e8;
-  --light:#d8c8f5;
+  --light:#e0d0ff;
   --text:#f5f0ff;
   --muted:#aaa1bb;
   --border:#302641;
 }
-
-* {
-  box-sizing:border-box;
-}
-
+* {box-sizing:border-box}
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-
 header {
   text-align:center;
-  padding:30px 15px 22px;
-  background:linear-gradient(150deg,#211533,#100d1b,#090811);
+  padding:28px 15px;
+  background:linear-gradient(150deg,#281b3d,#100d1b,#090811);
   border-bottom:1px solid var(--border);
 }
-
 .logo {
-  font-size:34px;
-  color:var(--light);
-  letter-spacing:3px;
+  font-size:30px;
   font-weight:bold;
+  letter-spacing:3px;
+  color:var(--light);
 }
-
 header p {
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
   letter-spacing:2px;
 }
-
 .premium {
   display:inline-block;
   margin-top:8px;
@@ -56,447 +49,526 @@ header p {
   border-radius:30px;
   color:var(--light);
   font-size:11px;
-  letter-spacing:2px;
 }
-
-.intro {
+nav {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:13px 8px;
+  background:#100d19;
+  position:sticky;
+  top:0;
+  z-index:5;
+  border-bottom:1px solid var(--border);
+}
+nav button {
+  background:#211a30;
+  border:1px solid var(--border);
+  color:#d8c8f5;
+  padding:12px 17px;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+nav button.active {
+  background:#e0d0ff;
+  color:#21152e;
+}
+.page {
+  display:none;
   max-width:850px;
   margin:auto;
-  padding:22px 18px;
+  padding:22px 16px 40px;
+}
+.page.active {display:block}
+.welcome {
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(145deg,#211833,#151222);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+.welcome h1 {
+  color:var(--light);
+  font-size:27px;
+}
+.welcome p {
   color:var(--muted);
   line-height:1.6;
 }
-
-.search {
+.btn {
+  border:0;
+  padding:13px 20px;
+  border-radius:11px;
+  background:#a987e8;
+  color:#170e24;
+  font-weight:bold;
+  cursor:pointer;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  margin:15px 0;
+}
+.card h2 {color:var(--light)}
+.card p {
+  color:var(--muted);
+  line-height:1.5;
+}
+input {
   width:100%;
-  padding:16px;
-  border-radius:13px;
-  background:#151222;
+  padding:15px;
+  margin:8px 0;
+  border-radius:11px;
+  background:#0e0b17;
   border:1px solid var(--border);
   color:white;
   font-size:15px;
   outline:none;
 }
-
-.search:focus {
-  border-color:var(--purple);
-}
-
-.stats {
-  display:flex;
-  justify-content:space-between;
-  margin:17px 3px;
+input:focus {border-color:var(--purple)}
+.full {width:100%;margin-top:10px}
+.notice {
+  font-size:12px;
   color:var(--muted);
-  font-size:13px;
+  line-height:1.6;
 }
-
+.code {
+  text-align:center;
+  font-size:27px;
+  letter-spacing:7px;
+  color:var(--light);
+  font-weight:bold;
+  padding:20px;
+  background:#0e0b17;
+  border-radius:12px;
+  margin-top:12px;
+}
+.search {margin-bottom:12px}
 .categories {
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
-  margin:18px 0;
+  gap:8px;
+  margin:15px 0;
 }
-
 .category {
   border:1px solid var(--border);
   border-radius:30px;
-  padding:11px 15px;
+  padding:10px 14px;
   background:#151222;
   color:#c5bbd6;
   cursor:pointer;
-  font-size:13px;
 }
-
-.category.active,
-.category:hover {
+.category.active {
   background:#e8dcff;
   color:#21152e;
-  border-color:#e8dcff;
 }
-
-main {
-  max-width:850px;
-  margin:auto;
-  padding:0 17px 35px;
-}
-
 .section-title {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:28px 0 8px;
-  font-size:21px;
+  color:var(--light);
+  margin-top:27px;
 }
-
-.section-title span {
-  color:var(--purple);
-}
-
 .section-description {
   color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
-  margin-bottom:17px;
+  font-size:13px;
 }
-
 .command {
   background:var(--card);
   border:1px solid var(--border);
-  border-radius:15px;
-  padding:18px;
-  margin-bottom:13px;
+  border-radius:14px;
+  padding:16px;
+  margin:11px 0;
 }
-
 .command-top {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:8px;
 }
-
 .command-name {
-  font-size:16px;
-  font-weight:bold;
   color:#e0d0ff;
+  font-weight:bold;
   overflow-wrap:anywhere;
 }
-
 .copy {
   border:0;
   background:#302442;
   color:#d8c8f5;
   padding:9px 12px;
   border-radius:9px;
-  cursor:pointer;
 }
-
 .command p {
   color:#d0c9dc;
-  line-height:1.5;
   font-size:14px;
+  line-height:1.5;
 }
-
 .alias {
   color:var(--muted);
   font-size:12px;
-  margin-top:10px;
 }
-
 .empty {
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
   display:none;
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
 }
-
 footer {
   text-align:center;
-  padding:25px 15px;
+  padding:25px;
   color:var(--muted);
   border-top:1px solid var(--border);
   font-size:12px;
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">☽ MOON FAE ☾</div>
-  <p>OFFICIAL BOT COMMANDS</p>
+  <div class="logo">MOON FAE</div>
+  <p>OFFICIAL WHATSAPP BOT</p>
   <span class="premium">✧ PREMIUM EDITION ✧</span>
 </header>
 
-<div class="intro">
-  <p>
-    ¡Bienvenido a Moon Fae Bot! Aquí encontrarás
-    todos los comandos disponibles, sus alias,
-    categorías y cómo utilizar cada uno.
-  </p>
+<nav>
+  <button class="active" onclick="showPage('home',this)">⌂ Inicio</button>
+  <button onclick="showPage('connect',this)">♧ Conectar</button>
+  <button onclick="showPage('commands',this)">✧ Comandos</button>
+</nav>
 
+<!-- INICIO -->
+<section class="page active" id="home">
+  <div class="welcome">
+    <h1>Bienvenido a Moon Fae Bot</h1>
+    <p>
+      Tu espacio de herramientas, diversión y administración.
+      Conecta tu propio WhatsApp y descubre todas las funciones
+      de nuestro bot premium.
+    </p>
+    <button class="btn" onclick="showPage('connect')">
+      CONECTAR MI BOT
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>✧ Tu propio sub-bot</h2>
+    <p>Conecta tu cuenta y administra tu propia sesión.</p>
+  </div>
+
+  <div class="card">
+    <h2>✧ Personalización</h2>
+    <p>Preparamos herramientas para personalizar el nombre y la foto de tu bot.</p>
+  </div>
+
+  <div class="card">
+    <h2>✧ Comandos</h2>
+    <p>Consulta las herramientas disponibles en nuestro catálogo.</p>
+    <button class="btn full" onclick="showPage('commands')">
+      VER COMANDOS
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>✧ Premium</h2>
+    <p>Acceso previsto: 1 USD. La compra y activación de cuentas se configurarán posteriormente.</p>
+  </div>
+</section>
+
+<!-- CONECTAR -->
+<section class="page" id="connect">
+  <div class="card">
+    <h2>♧ Conectar WhatsApp</h2>
+    <p>
+      Introduce tu número de WhatsApp con su código de país
+      para preparar la vinculación de tu sub-bot.
+    </p>
+
+    <label for="phone">Número de WhatsApp</label>
+    <input
+      id="phone"
+      type="tel"
+      placeholder="Ejemplo: 521234567890"
+      autocomplete="tel"
+    >
+
+    <button class="btn full" onclick="requestCode()">
+      SOLICITAR CÓDIGO
+    </button>
+
+    <div id="connectionResult"></div>
+
+    <p class="notice">
+      Importante: esta pantalla es la interfaz inicial.
+      Para generar un código real necesitamos conectar
+      el servidor Node.js y Baileys.
+      No introduzcas tu número hasta que el servidor esté configurado.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>✧ ¿Cómo se conecta?</h2>
+    <p>1. Introduce tu número cuando el servicio esté habilitado.</p>
+    <p>2. Solicita el código de vinculación.</p>
+    <p>3. Abre WhatsApp y entra en Dispositivos vinculados.</p>
+    <p>4. Selecciona Vincular dispositivo y utiliza el código real.</p>
+  </div>
+</section>
+
+<!-- COMANDOS -->
+<section class="page" id="commands">
   <input
     class="search"
     id="search"
     type="search"
-    placeholder="⌕ Buscar por nombre o descripción..."
+    placeholder="⌕ Buscar comandos..."
   >
 
-  <div class="stats">
-    <span id="total">0 comandos</span>
-    <span>Moon Fae Bot ✧</span>
-  </div>
-
+  <div id="total" class="notice">0 comandos</div>
   <div class="categories" id="categories"></div>
-</div>
-
-<main id="commandList"></main>
-
-<div class="empty" id="empty">
-  ☽ No se encontraron comandos.
-</div>
+  <main id="commandList"></main>
+  <div class="empty" id="empty">No se encontraron comandos.</div>
+</section>
 
 <footer>
-  ☽ MOON FAE BOT © 2026
+  MOON FAE BOT © 2026
   <p>Created with magic by Moon Fae</p>
 </footer>
 
 <script>
 
+function showPage(id,button) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else {
+    document.querySelectorAll('nav button').forEach(b=>{
+      if(b.textContent.includes(id==='home'?'Inicio':id==='connect'?'Conectar':'Comandos')) b.classList.add('active');
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+function requestCode() {
+  const phone=document.getElementById('phone').value.trim();
+  const result=document.getElementById('connectionResult');
+
+  if(!/^\d{10,15}$/.test(phone)) {
+    result.innerHTML='<p style="color:#ff9baf">Introduce un número válido con código de país, solo números.</p>';
+    return;
+  }
+
+  result.innerHTML=`
+    <div class="card">
+      <h2>Preparación de conexión</h2>
+      <p>El número fue validado en el panel.</p>
+      <p>La generación del código todavía no está habilitada.</p>
+      <p class="notice">Conectaremos esta función al servidor seguro en la siguiente etapa.</p>
+    </div>`;
+}
+
+/* CATÁLOGO DE COMANDOS */
+
 const commands = [
 
 {
 category:"Economía",
-description:"Gana, guarda y administra monedas dentro del grupo.",
+description:"Gana, guarda y administra monedas.",
 items:[
-["#balance","Ver cuántas monedas tienes.","#bal · #coins",""],
-["#daily","Reclamar tu recompensa diaria.","","#daily"],
-["#work","Ganar monedas trabajando.","#w",""],
-["#deposit [cantidad]","Guardar monedas en el banco.","#dep · #depositar",""],
-["#withdraw [cantidad]","Retirar monedas del banco.","#with · #retirar",""],
-["#pay @usuario [cantidad]","Regalar monedas a otro usuario.","#givecoins",""],
-["#economyboard","Ver el ranking de monedas.","#eboard · #baltop",""]
-]
-},
+["#balance","Ver tus monedas.","#bal · #coins"],
+["#daily","Reclamar recompensa diaria.",""],
+["#work","Ganar monedas trabajando.","#w"],
+["#deposit [cantidad]","Guardar monedas en el banco.","#dep · #depositar"],
+["#withdraw [cantidad]","Retirar monedas.","#with · #retirar"],
+["#pay @usuario [cantidad]","Regalar monedas.","#givecoins"],
+["#economyboard","Ranking de monedas.","#eboard · #baltop"]
+]},
 
 {
 category:"Stickers",
-description:"Crea, convierte y administra tus stickers.",
+description:"Crea y administra stickers.",
 items:[
-["#sticker","Convertir una imagen o video en sticker.","#s · #stickers",""],
-["#toimage","Convertir un sticker en imagen.","#toimg",""],
-["#stickeradd","Agregar un sticker a tu paquete.","#addsticker",""],
-["#stickerdel","Eliminar un sticker de tu paquete.","#delsticker",""],
-["#newpack [nombre]","Crear un nuevo paquete de stickers.","#newstickerpack",""],
-["#getpack [nombre]","Consultar un paquete de stickers.","#pack",""],
-["#stickerpacks","Ver tus paquetes de stickers.","#packlist",""]
-]
-},
+["#sticker","Convertir imagen o video en sticker.","#s · #stickers"],
+["#toimage","Convertir sticker en imagen.","#toimg"],
+["#stickeradd","Agregar sticker a tu paquete.","#addsticker"],
+["#stickerdel","Eliminar sticker.","#delsticker"],
+["#newpack [nombre]","Crear paquete de stickers.","#newstickerpack"],
+["#getpack [nombre]","Consultar paquete.","#pack"],
+["#stickerpacks","Ver tus paquetes.","#packlist"]
+]},
 
 {
 category:"Perfil",
 description:"Personaliza y consulta tu perfil.",
 items:[
-["#profile","Ver tu perfil.","#perfil",""],
-["#setdescription [texto]","Cambiar tu descripción.","#setdesc",""],
-["#setbirth [fecha]","Establecer tu cumpleaños.","",""],
-["#level","Consultar tu nivel y experiencia.","#lvl",""],
-["#leaderboard","Ver el ranking de usuarios.","#top",""]
-]
-},
+["#profile","Ver tu perfil.","#perfil"],
+["#setdescription [texto]","Cambiar descripción.","#setdesc"],
+["#setbirth [fecha]","Establecer cumpleaños.",""],
+["#level","Consultar nivel y experiencia.","#lvl"],
+["#leaderboard","Ranking de usuarios.","#top"]
+]},
 
 {
 category:"Bots",
-description:"Herramientas para registrar y personalizar sub-bots.",
+description:"Registrar y personalizar sub-bots.",
 items:[
-["#botinfo","Ver información del bot.","#infobot",""],
-["#qr","Registrar un sub-bot.","#code",""],
-["#join [enlace]","Solicitar que el bot se una a un grupo.","",""],
-["#leave","Salir del grupo.","#salir",""],
-["#setname [nombre]","Cambiar el nombre del bot.","#setbotname",""],
-["#setpfp","Cambiar la foto de perfil del bot.","#setimage",""],
-["#setbanner","Cambiar el banner del bot.","#setmenubanner",""]
-]
-},
+["#botinfo","Información del bot.","#infobot"],
+["#qr","Registrar un sub-bot.","#code"],
+["#join [enlace]","Solicitar entrada a un grupo.",""],
+["#leave","Salir del grupo.","#salir"],
+["#setname [nombre]","Cambiar nombre del bot.","#setbotname"],
+["#setpfp","Cambiar foto del bot.","#setimage"],
+["#setbanner","Cambiar banner.","#setmenubanner"]
+]},
 
 {
 category:"Utilidades",
-description:"Comandos prácticos para el día a día.",
+description:"Herramientas para el día a día.",
 items:[
-["#menu","Mostrar el menú de comandos.","#help · #commands",""],
-["#ping","Medir el tiempo de respuesta.","#p",""],
-["#group","Consultar información del grupo.","#gp · #groupinfo",""],
-["#toaudio","Convertir contenido multimedia a audio.","#tomp3",""],
-["#testwelcome","Probar el mensaje de bienvenida.","",""],
-["#status","Consultar el estado del bot.","",""]
-]
-},
+["#menu","Mostrar menú de comandos.","#help · #commands"],
+["#ping","Medir respuesta.","#p"],
+["#group","Información del grupo.","#gp · #groupinfo"],
+["#toaudio","Convertir contenido a audio.","#tomp3"],
+["#testwelcome","Probar bienvenida.",""],
+["#status","Consultar estado del bot.",""]
+]},
 
 {
 category:"Administración",
-description:"Herramientas para administrar y moderar grupos.",
+description:"Administrar y moderar grupos.",
 items:[
-["#welcome [on/off]","Activar o desactivar las bienvenidas.","#bienvenida",""],
-["#goodbye [on/off]","Activar o desactivar las despedidas.","#despedida",""],
-["#antilink [on/off]","Controlar los enlaces del grupo.","#antienlace",""],
-["#warn @usuario","Dar una advertencia a un miembro.","",""],
-["#warns @usuario","Consultar las advertencias de un miembro.","",""],
-["#kick @usuario","Expulsar a un miembro del grupo.","",""],
-["#promote @usuario","Dar permisos de administrador.","",""],
-["#demote @usuario","Retirar permisos de administrador.","",""],
-["#open","Permitir que todos escriban.","",""],
-["#close","Limitar los mensajes a administradores.","",""],
-["#tagall [texto]","Mencionar a los participantes del grupo.","#hidetag · #tag",""],
-["#setwelcome [texto]","Personalizar el mensaje de bienvenida.","",""]
-]
-},
+["#welcome [on/off]","Activar o desactivar bienvenidas.","#bienvenida"],
+["#goodbye [on/off]","Activar o desactivar despedidas.","#despedida"],
+["#antilink [on/off]","Controlar enlaces.","#antienlace"],
+["#warn @usuario","Dar advertencia.",""],
+["#warns @usuario","Consultar advertencias.",""],
+["#kick @usuario","Expulsar miembro.",""],
+["#promote @usuario","Dar permisos de administrador.",""],
+["#demote @usuario","Retirar permisos de administrador.",""],
+["#open","Permitir que todos escriban.",""],
+["#close","Limitar mensajes a administradores.",""],
+["#tagall [texto]","Mencionar participantes.","#hidetag · #tag"],
+["#setwelcome [texto]","Personalizar bienvenida.",""]
+]},
 
 {
 category:"Niveles",
-description:"Consulta la experiencia y el progreso de los usuarios.",
+description:"Consulta experiencia y progreso.",
 items:[
-["#level","Consultar tu nivel actual.","#lvl",""],
-["#rank","Ver tu posición en el grupo.","#rango",""],
-["#top","Consultar el ranking de experiencia.","#leaderboard",""],
-["#exp","Consultar tu experiencia.","#xp",""]
-]
-},
+["#level","Consultar nivel.","#lvl"],
+["#rank","Ver tu posición.","#rango"],
+["#top","Ranking de experiencia.","#leaderboard"],
+["#exp","Consultar experiencia.","#xp"]
+]},
 
 {
 category:"Reacciones",
-description:"Comandos de reacciones y diversión entre miembros.",
+description:"Comandos de diversión.",
 items:[
-["#dance @usuario","Compartir una reacción de baile.","",""],
-["#happy @usuario","Mostrar felicidad.","",""],
-["#cry @usuario","Compartir una reacción de tristeza.","",""],
-["#hug @usuario","Enviar una reacción amistosa.","#cuddle",""],
-["#wave @usuario","Saludar a otro usuario.","#hi",""],
-["#laugh @usuario","Compartir una reacción de risa.","",""],
-["#blush @usuario","Compartir una reacción de sonrojo.","",""]
-]
-}
+["#dance @usuario","Reacción de baile.",""],
+["#happy @usuario","Mostrar felicidad.",""],
+["#cry @usuario","Reacción de tristeza.",""],
+["#hug @usuario","Enviar reacción amistosa.","#cuddle"],
+["#wave @usuario","Saludar.","#hi"],
+["#laugh @usuario","Compartir risa.",""],
+["#blush @usuario","Reacción de sonrojo.",""]
+]}
 
 ];
 
-let selected = "Todos";
+let selected="Todos";
+const categories=["Todos",...commands.map(c=>c.category)];
+const categoryBox=document.getElementById("categories");
+const list=document.getElementById("commandList");
+const search=document.getElementById("search");
 
-const categories = [
-"Todos",
-...commands.map(c=>c.category)
-];
-
-const categoryBox = document.getElementById("categories");
-const list = document.getElementById("commandList");
-const search = document.getElementById("search");
-
-function createCategories(){
-
-  categoryBox.innerHTML = "";
+function render() {
+  categoryBox.innerHTML="";
+  list.innerHTML="";
 
   categories.forEach(category=>{
-
-    const button = document.createElement("button");
-
-    button.className =
-      "category " +
-      (selected===category ? "active" : "");
-
-    button.textContent = category;
-
-    button.onclick = ()=>{
-
-      selected = category;
-      render();
-
-    };
-
+    const button=document.createElement("button");
+    button.className="category "+(selected===category?"active":"");
+    button.textContent=category;
+    button.onclick=()=>{selected=category;render()};
     categoryBox.appendChild(button);
-
   });
 
-}
-
-function render(){
-
-  createCategories();
-
-  list.innerHTML = "";
-
-  const query = search.value.toLowerCase();
-
-  let count = 0;
+  const query=search.value.toLowerCase();
+  let count=0;
 
   commands.forEach(section=>{
+    if(selected!=="Todos" && selected!==section.category) return;
 
-    if(selected!=="Todos" &&
-       selected!==section.category) return;
-
-    const filtered = section.items.filter(item=>
+    const filtered=section.items.filter(item=>
       item.join(" ").toLowerCase().includes(query)
     );
 
-    if(filtered.length===0) return;
+    if(!filtered.length) return;
+    count+=filtered.length;
 
-    count += filtered.length;
-
-    const title = document.createElement("h2");
-    title.className = "section-title";
-    title.innerHTML =
-      `<span>✧</span> ${section.category}`;
-
+    const title=document.createElement("h2");
+    title.className="section-title";
+    title.textContent="✧ "+section.category;
     list.appendChild(title);
 
-    const description = document.createElement("p");
-    description.className = "section-description";
-    description.textContent = section.description;
-
+    const description=document.createElement("p");
+    description.className="section-description";
+    description.textContent=section.description;
     list.appendChild(description);
 
     filtered.forEach(item=>{
+      const card=document.createElement("div");
+      card.className="command";
 
-      const card = document.createElement("div");
-      card.className = "command";
+      const top=document.createElement("div");
+      top.className="command-top";
 
-      const top = document.createElement("div");
-      top.className = "command-top";
+      const name=document.createElement("span");
+      name.className="command-name";
+      name.textContent=item[0];
 
-      const name = document.createElement("span");
-      name.className = "command-name";
-      name.textContent = item[0];
+      const copy=document.createElement("button");
+      copy.className="copy";
+      copy.textContent="Copiar";
 
-      const copy = document.createElement("button");
-      copy.className = "copy";
-      copy.textContent = "Copiar";
-
-      copy.onclick = async ()=>{
-
-        try{
+      copy.onclick=async()=>{
+        try {
           await navigator.clipboard.writeText(item[0]);
-          copy.textContent = "¡Copiado!";
-        }catch{
-          copy.textContent = item[0];
+          copy.textContent="¡Copiado!";
+        } catch {
+          copy.textContent="No disponible";
         }
-
+        setTimeout(()=>copy.textContent="Copiar",1800);
       };
 
-      top.appendChild(name);
-      top.appendChild(copy);
-
-      const text = document.createElement("p");
-      text.textContent = item[1];
-
+      top.append(name,copy);
       card.appendChild(top);
+
+      const text=document.createElement("p");
+      text.textContent=item[1];
       card.appendChild(text);
 
-      if(item[2]){
-
-        const alias = document.createElement("div");
-        alias.className = "alias";
-        alias.textContent = "También: " + item[2];
-
+      if(item[2]) {
+        const alias=document.createElement("div");
+        alias.className="alias";
+        alias.textContent="También: "+item[2];
         card.appendChild(alias);
-
       }
 
       list.appendChild(card);
-
     });
-
   });
 
-  document.getElementById("total").textContent =
-    count + (count===1 ? " comando" : " comandos");
-
-  document.getElementById("empty").style.display =
-    count===0 ? "block" : "none";
-
+  document.getElementById("total").textContent=count+" comandos";
+  document.getElementById("empty").style.display=count===0?"block":"none";
 }
 
 search.addEventListener("input",render);
-
 render();
 
 </script>
-
 </body>
 </html>
