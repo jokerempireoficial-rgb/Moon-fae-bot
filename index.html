@@ -97,6 +97,9 @@ nav button.active {
   line-height:1.6;
 }
 .btn {
+  display:inline-block;
+  text-decoration:none;
+  text-align:center;
   border:0;
   padding:13px 20px;
   border-radius:11px;
@@ -134,17 +137,6 @@ input:focus {border-color:var(--purple)}
   font-size:12px;
   color:var(--muted);
   line-height:1.6;
-}
-.code {
-  text-align:center;
-  font-size:27px;
-  letter-spacing:7px;
-  color:var(--light);
-  font-weight:bold;
-  padding:20px;
-  background:#0e0b17;
-  border-radius:12px;
-  margin-top:12px;
 }
 .search {margin-bottom:12px}
 .categories {
@@ -220,6 +212,14 @@ footer {
   border-top:1px solid var(--border);
   font-size:12px;
 }
+@media(max-width:480px) {
+  nav {gap:5px}
+  nav button {
+    padding:11px 12px;
+    font-size:12px;
+  }
+  .welcome h1 {font-size:24px}
+}
 </style>
 </head>
 
@@ -232,10 +232,6 @@ footer {
 </header>
 
 <nav>
-  <div class="tarjeta">
-  <h2>✧ Personalización</h2>
-  <p>Preparamos herramientas para personalizar el nombre y la foto de tu bot.</p>
-  </div>
   <button class="active" onclick="showPage('home',this)">⌂ Inicio</button>
   <button onclick="showPage('connect',this)">♧ Conectar</button>
   <button onclick="showPage('commands',this)">✧ Comandos</button>
@@ -243,6 +239,7 @@ footer {
 
 <!-- INICIO -->
 <section class="page active" id="home">
+
   <div class="welcome">
     <h1>Bienvenido a Moon Fae Bot</h1>
     <p>
@@ -265,6 +262,23 @@ footer {
     <p>Preparamos herramientas para personalizar el nombre y la foto de tu bot.</p>
   </div>
 
+  <!-- CANAL OFICIAL -->
+  <div class="card">
+    <h2>♡ Canal Oficial de Moon Fae</h2>
+    <p>
+      Mantente al día con nuestras novedades,
+      actualizaciones y nuevas funciones.
+      ¡Acompáñanos en nuestra comunidad!
+    </p>
+    <a
+      class="btn full"
+      href="https://whatsapp.com/channel/0029Vb8bYG03wtbG0XWvfL2s"
+      target="_blank"
+      rel="noopener noreferrer">
+      ♡ UNIRME AL CANAL
+    </a>
+  </div>
+
   <div class="card">
     <h2>✧ Comandos</h2>
     <p>Consulta las herramientas disponibles en nuestro catálogo.</p>
@@ -275,12 +289,17 @@ footer {
 
   <div class="card">
     <h2>✧ Premium</h2>
-    <p>Acceso previsto: 1 USD. La compra y activación de cuentas se configurarán posteriormente.</p>
+    <p>
+      Acceso previsto: 1 USD. La compra y activación
+      de cuentas se configurarán posteriormente.
+    </p>
   </div>
+
 </section>
 
 <!-- CONECTAR -->
 <section class="page" id="connect">
+
   <div class="card">
     <h2>♧ Conectar WhatsApp</h2>
     <p>
@@ -317,10 +336,12 @@ footer {
     <p>3. Abre WhatsApp y entra en Dispositivos vinculados.</p>
     <p>4. Selecciona Vincular dispositivo y utiliza el código real.</p>
   </div>
+
 </section>
 
 <!-- COMANDOS -->
 <section class="page" id="commands">
+
   <input
     class="search"
     id="search"
@@ -332,6 +353,7 @@ footer {
   <div class="categories" id="categories"></div>
   <main id="commandList"></main>
   <div class="empty" id="empty">No se encontraron comandos.</div>
+
 </section>
 
 <footer>
@@ -342,16 +364,25 @@ footer {
 <script>
 
 function showPage(id,button) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const page=document.getElementById(id);
+  if(!page) return;
 
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
-  else {
-    document.querySelectorAll('nav button').forEach(b=>{
-      if(b.textContent.includes(id==='home'?'Inicio':id==='connect'?'Conectar':'Comandos')) b.classList.add('active');
-    });
-  }
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  page.classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  const activeButton=button || document.querySelector(
+    'nav button[onclick*="' + id + '"]'
+  );
+
+  if(activeButton) activeButton.classList.add('active');
+
   window.scrollTo(0,0);
 }
 
@@ -483,6 +514,7 @@ items:[
 ];
 
 let selected="Todos";
+
 const categories=["Todos",...commands.map(c=>c.category)];
 const categoryBox=document.getElementById("categories");
 const list=document.getElementById("commandList");
@@ -496,7 +528,10 @@ function render() {
     const button=document.createElement("button");
     button.className="category "+(selected===category?"active":"");
     button.textContent=category;
-    button.onclick=()=>{selected=category;render()};
+    button.onclick=()=>{
+      selected=category;
+      render();
+    };
     categoryBox.appendChild(button);
   });
 
@@ -545,7 +580,10 @@ function render() {
         } catch {
           copy.textContent="No disponible";
         }
-        setTimeout(()=>copy.textContent="Copiar",1800);
+
+        setTimeout(()=>{
+          copy.textContent="Copiar";
+        },1800);
       };
 
       top.append(name,copy);
@@ -567,7 +605,8 @@ function render() {
   });
 
   document.getElementById("total").textContent=count+" comandos";
-  document.getElementById("empty").style.display=count===0?"block":"none";
+  document.getElementById("empty").style.display=
+    count===0?"block":"none";
 }
 
 search.addEventListener("input",render);
